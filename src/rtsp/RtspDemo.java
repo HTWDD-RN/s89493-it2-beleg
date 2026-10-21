@@ -150,11 +150,14 @@ abstract class RtspDemo {
     }
     RTSPSeqNb++;  // increase RTSP sequence number for every RTSP request sent
     send_RTSP_request("SETUP");
+
     // Wait for the response
     log.info("Wait for response...");
+
     int code = parse_server_response();
-    if (code == 404) {
-      log.warning("File not found");
+     // Check response for error (200 OK)
+    if (code != 200) {
+      log.warning("SETUP error: " + code);
       return false;
     } else {
       state = State.READY;
