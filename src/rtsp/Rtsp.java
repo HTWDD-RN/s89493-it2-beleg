@@ -1,8 +1,11 @@
 package rtsp;
 
+import video.VideoMetadata;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.StringWriter;
 import java.net.URI;
 
 public class Rtsp extends RtspDemo {
@@ -97,6 +100,7 @@ public class Rtsp extends RtspDemo {
         // Wait for the response
         log.info("Wait for response...");
 
+
         int code = parse_server_response();
         // Check response for error (200 OK)
         if (code != 200) {
@@ -115,7 +119,7 @@ public class Rtsp extends RtspDemo {
         int code = parse_server_response();
         // Check response for error (200 OK)
         if (code != 200) {
-            log.warning("DESCRIBE error: " + code);
+            log.warning("OPTIONS error: " + code);
         }
     }
 
@@ -153,5 +157,59 @@ public class Rtsp extends RtspDemo {
         } catch (IOException e) {
             throw new RuntimeException("Error sending RTSP-request", e);
         }
+    }
+
+    @Override
+    String getDescribe(VideoMetadata meta, int RTP_dest_port) {
+        StringWriter rtspHeader = new StringWriter();
+        StringWriter rtspBody = new StringWriter();
+
+        // Write the body first, so we can get the size later
+
+        // Session description
+        // v=  (protocol version)
+        // o=  (owner/creator and session identifier).
+        // s=  (session name)
+        rtspBody.write("v=0" + CRLF);
+        rtspBody.write("o=- 0 0 IN IP4 0.0.0.0" + CRLF);
+        rtspBody.write("s=RTSP-Streaming" + CRLF);
+        rtspBody.write("i=Beispielvideo" + CRLF);
+
+        // Time description
+        // t= (time the session is active)
+        rtspBody.write("t=0 0" + CRLF);
+        // Stream control
+        rtspBody.write("a=control:????" + CRLF);
+
+        // Media description
+        // m=  (media name and transport address)
+        // MJPEG
+        rtspBody.write("m=video 0 RTP/AVP " + MJPEG_TYPE + CRLF);
+        rtspBody.write("a=control:trackID=0" + CRLF);
+        rtspBody.write("a=rtpmap:" + MJPEG_TYPE + " JPEG/90000" + CRLF);
+        // rtspBody.write("a=mimetype:string;\"video/mjpeg\"" + CRLF);
+        rtspBody.write("a=framerate:" + meta.getFramerate() + CRLF);
+        // H.264
+        rtspBody.write("m=video 0 RTP/AVP 96" + CRLF);
+        rtspBody.write("a=rtpmap:96 H264/90000" + CRLF);
+        rtspBody.write("a=fmtp:96 packetization-mode=1" + CRLF);
+        rtspBody.write("a=control:trackID=1" + CRLF);
+        // G.711
+        rtspBody.write("m=audio 0 RTP/AVP 0" + CRLF);
+        rtspBody.write("a=rtpmap:0 PCMU/8000" + CRLF);
+        rtspBody.write("a=control:trackID=2" + CRLF);
+
+        rtspBody.write("a=range:npt=0-");
+        if (meta.getDuration() > 0.0) {
+            rtspBody.write(Double.toString(meta.getDuration()));
+        }
+        rtspBody.write(CRLF);
+
+        // rtspHeader.write("Content-Base: " + VideoFileName + CRLF);
+        rtspHeader.write("Content-Type: " + "application/sdp" + CRLF);
+        rtspHeader.write("Content-Length: " + rtspBody.toString().length() + CRLF);
+        rtspHeader.write(CRLF);
+
+        return rtspHeader + rtspBody.toString();
     }
 }
