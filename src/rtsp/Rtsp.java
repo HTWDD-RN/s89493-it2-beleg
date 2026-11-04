@@ -179,7 +179,7 @@ public class Rtsp extends RtspDemo {
         // t= (time the session is active)
         rtspBody.write("t=0 0" + CRLF);
         // Stream control
-        rtspBody.write("a=control:????" + CRLF);
+        rtspBody.write("a=control:*" + CRLF);
 
         // Media description
         // m=  (media name and transport address)
@@ -205,7 +205,7 @@ public class Rtsp extends RtspDemo {
         }
         rtspBody.write(CRLF);
 
-        // rtspHeader.write("Content-Base: " + VideoFileName + CRLF);
+        rtspHeader.write("Content-Base: " + VideoFileName + CRLF);
         rtspHeader.write("Content-Type: " + "application/sdp" + CRLF);
         rtspHeader.write("Content-Length: " + rtspBody.toString().length() + CRLF);
         rtspHeader.write(CRLF);
