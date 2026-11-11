@@ -54,6 +54,6 @@ public class RtpPacket extends RtpPacketDemo {
         header[8] |= (byte)(Ssrc >> 24);
         header[9] |= (byte)((Ssrc >> 16) & 0xFF);
         header[10] |= (byte)((Ssrc >> 8) & 0xFF);
-        header[11] |= (byte)((Ssrc) & 0xFF);
+        header[11] |= (byte)(Ssrc & 0xFF);
     }
 }
