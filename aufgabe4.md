@@ -48,3 +48,13 @@ Spürbare Beeinträchtigung:
 | 20 % | 0,2000 | 0,3600 | 0,6723 | 0,8926 | 0,9885 |
 
 ## 4.3 Simulation für die Kanal-Paketverlustwahrscheinlichkeiten
+
+**Berechnung:**
+
+0% Paketverlustwahrscheinlichkeiten:
+- 3713 RTPs, Bilder(Nr. 182) --> 3713 / 182 = ~20 Pakete pro Bild
+2% Paketverlustwahrscheinlichkeiten: 
+- 3089 RTPs, Bilder(Nr. 139 / 50 frag. / 2 fehl.) --> 52 / 139 = ~37%
+10% Paketverlustwahrscheinlichkeiten:
+- 3128 RTPs, Bilder(Nr. 168 / 140 frag. / 18 fehl.) --> 158 / 168 = ~94%
+
