@@ -20,14 +20,31 @@ public class FecHandler extends FecHandlerDemo {
 
         List<Integer> list = fecList.get(nr);
         int missing = 0;
-
-        for (int i = 0; i<0; i++) {
-
+        for (int i = 0; i < list.size(); i++) {
+            int packetNr = list.get(i);
+            if (!mediaPackets.containsKey(packetNr)){
+                missing++;
+            };
         }
+
+        return missing == 1;
     }
 
     @Override
     RtpPacket correctRtp(int nr, HashMap<Integer, RtpPacket> mediaPackets) {
-        return null;
+        FecPacket fecPacket = fecStack.get(fecNr.get(nr));
+        List<Integer> list = fecList.get(nr);
+
+        for (int i = 0; i < list.size(); i++) {
+
+            int packetNr = list.get(i);
+            RtpPacket rtp = mediaPackets.get(packetNr);
+
+            if (rtp != null) {
+                fecPacket.addRtp(rtp);
+            }
+        }
+
+        return fecPacket.getLostRtp(nr);
     }
 }
