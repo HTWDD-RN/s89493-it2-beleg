@@ -34,7 +34,7 @@ Spürbare Beeinträchtigung:
 3. `1 - (1 - P)^n`     Wahrscheinlichkeit, dass mindestens ein Paket fehlt
 
 **Bildverlustwahrscheinlichkeit**
-
+[aufgabe4.md](aufgabe4.md)
 `B(P, n) = 1 - (1 - P)^n`
 
 **Werte für `B(P, n)`**

@@ -7,6 +7,15 @@
       <sourceFolder url="file://$MODULE_DIR$/test" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />
+    <orderEntry type="module-library" exported="">
+      <library>
+        <CLASSES>
+          <root url="file://$USER_HOME$/Downloads/core-3.5.4.jar" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
     <orderEntry type="library" exported="" name="github.sarxos.webcam.capture" level="project" />
     <orderEntry type="library" exported="" name="io.github.eduramiba.webcam.capture.driver.native" level="project" />
     <orderEntry type="library" exported="" name="junit.jupiter" level="project" />

@@ -19,3 +19,9 @@ Hinzufügen von Restartmarker nach jeder MCU Zeile
 | `P` | ohne Restartmarker | mit Restartmarker |
 |---|---|---|
 | 0.10 | Störungen erstrecken sich öfter über größere Bildbereiche. Decoder kann die Synchronisation verlieren. Große Bildbereiche werden unbrauchbar.| Störungen sind öfter lokal begrenzt. Decoder kann am nächsten Marker neu synchronisieren. Weitere Bildbereiche bleiben eher erhalten. |
+
+# Aufgabe 8 - Fehlerkaschierung 
+
+## Dokumentation
+
+ab ~20% Paketverlustrate wird es unangenehm
